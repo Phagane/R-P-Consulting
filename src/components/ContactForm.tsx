@@ -63,9 +63,9 @@ export function ContactForm() {
       return;
     }
 
-    if (data.get("_gotcha")) return; // spam honeypot
+    if (data.get("_honey")) return; // spam honeypot
 
-    if (!site.formspreeId) {
+    if (!site.formEmail) {
       setStatus("error");
       setServerMsg(
         `The contact form isn't connected yet. Please email us at ${site.contact.email} in the meantime.`,
@@ -75,12 +75,20 @@ export function ContactForm() {
 
     setStatus("submitting");
     try {
-      const res = await fetch(`https://formspree.io/f/${site.formspreeId}`, {
+      const fields = Object.fromEntries(data) as Record<string, string>;
+      const res = await fetch(`https://formsubmit.co/ajax/${site.formEmail}`, {
         method: "POST",
-        body: data,
-        headers: { Accept: "application/json" },
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          ...fields,
+          // How the enquiry email looks: a subject line, a tidy table, and Reply goes to the visitor.
+          _subject: `New website enquiry from ${fields.name}${fields.company ? ` (${fields.company})` : ""}`,
+          _template: "table",
+          _replyto: fields.email,
+        }),
       });
-      if (!res.ok) throw new Error(String(res.status));
+      const result = (await res.json().catch(() => ({}))) as { success?: string | boolean };
+      if (!res.ok || String(result.success) !== "true") throw new Error(String(res.status));
       form.reset();
       setStatus("success");
       requestAnimationFrame(() => successRef.current?.focus());
@@ -145,7 +153,7 @@ export function ContactForm() {
       {/* Honeypot — hidden from people, catches bots */}
       <div className="hidden" aria-hidden="true">
         <label>
-          Leave this empty <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" />
+          Leave this empty <input type="text" name="_honey" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
 

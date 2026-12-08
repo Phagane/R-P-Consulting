@@ -92,7 +92,7 @@ export function Footer() {
             </p>
             <p className="flex gap-3">
               <Phone className="mt-1 h-4 w-4 shrink-0 text-white" aria-hidden="true" />
-              <a href={`tel:${site.contact.phone.replace(/[^\d+]/g, "")}`} className="hover:text-neutral-300">
+              <a href={`tel:${site.contact.phoneLink}`} className="hover:text-neutral-300">
                 {site.contact.phone}
               </a>
             </p>

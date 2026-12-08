@@ -23,7 +23,7 @@ Then open http://localhost:3000.
 
 | What | File |
 |---|---|
-| Email, phone, address, hours, map, founding year, social links, website URL, Formspree ID | `src/config/site.ts` |
+| Email, phone, address, hours, map, founding year, social links, website URL, contact-form email | `src/config/site.ts` |
 | Service names, descriptions, "What's included" lists, benefits, FAQs | `src/content/services.ts` |
 | Industry pages: challenges, solutions, outcomes | `src/content/industries.ts` |
 | Team members (About page) | `src/content/team.ts` |
@@ -67,20 +67,25 @@ Microsoft owns these trademarks: use them only to refer to the products, and don
 certification wording unless you hold that status. Which logos a service shows is set by `logos` in
 `src/content/services.ts`; a service without logos falls back to its line icon.
 
-## Connect the contact form (Formspree)
+## Contact form (FormSubmit)
 
-1. Sign up at https://formspree.io and create a form.
-2. Copy the form ID: the last part of `https://formspree.io/f/XXXXXXX`.
-3. Paste it into `formspreeId` in `src/config/site.ts`.
+The form sends enquiries through [FormSubmit](https://formsubmit.co) (free, no account) to the
+address in `formEmail` in `src/config/site.ts`. Each enquiry arrives as an email with the visitor's
+details in a table; pressing Reply answers the visitor directly.
 
-Until you do this, the form checks what visitors type but shows them your email address
-instead of sending.
+**One-time activation:** the very first enquiry doesn't go through. FormSubmit emails that address
+an activation link instead. Send yourself a test enquiry from the live site, click **Activate Form**
+in that email, and every enquiry after that arrives normally. Check the spam folder if it doesn't show up.
 
 ## Publish
+
+The site is hosted on [Vercel](https://vercel.com), connected to the GitHub repository
+`Phagane/R-P-Consulting`. Every push to the `main` branch rebuilds and updates the live site by itself.
+
+To check a build on your own computer first:
 
 ```powershell
 npm run build
 ```
 
-This writes a static site to the **`out/`** folder. You can upload that folder to Netlify, Vercel,
-GitHub Pages or any web host.
+This writes the static site to the **`out/`** folder, which can also be uploaded to any web host.
