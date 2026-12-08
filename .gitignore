@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.env*.local
+
+# Original source footage; the site's own video is in public/videos
+Media/
+
+# Local editor and assistant settings
+.claude/
