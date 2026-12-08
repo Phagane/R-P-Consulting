@@ -28,19 +28,24 @@ export const site = {
     phone: "079 171 0881",
     /** The same number in international format, used when someone taps it to call. */
     phoneLink: "+27791710881",
-    address: "420 Deck Kock Street, Pretoria, 0002",
+    address: "420 De Kock Street, Pretoria, 0002",
     hours: "Mon – Fri, 08:00 – 17:00",
     /**
      * Address to show on the Contact page map (Google Maps embed).
      * Leave as "" to hide the map. Example: "1 Main Road, Sandton, Johannesburg"
      */
-    mapQuery: "420 Deck Kock Street, Pretoria, 0002",
+    mapQuery: "420 De Kock Street, Sunnyside, Pretoria, 0002",
   },
 
-  /** Leave a value as "" to hide that social icon. */
+  /**
+   * Shown as icons in the footer. These go to each network's home page for now;
+   * replace them with your company page addresses once you have them.
+   * Leave a value as "" to hide that icon.
+   */
   social: {
     linkedin: "https://www.linkedin.com/",
-    facebook: "",
+    facebook: "https://www.facebook.com/",
+    instagram: "https://www.instagram.com/",
     x: "",
   },
 

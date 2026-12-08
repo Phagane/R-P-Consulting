@@ -14,6 +14,12 @@ const socialIcons = {
     label: "Facebook",
     path: "M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.62 23.1 24 18.1 24 12.07z",
   },
+  instagram: {
+    label: "Instagram",
+    // Rounded camera outline, lens ring and viewfinder dot (drawn with the even-odd fill rule).
+    path: "M7 0h10a7 7 0 0 1 7 7v10a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7zM7 2.2A4.8 4.8 0 0 0 2.2 7v10A4.8 4.8 0 0 0 7 21.8h10a4.8 4.8 0 0 0 4.8-4.8V7A4.8 4.8 0 0 0 17 2.2zM12 6.2a5.8 5.8 0 1 1 0 11.6a5.8 5.8 0 1 1 0-11.6zM12 8.4a3.6 3.6 0 1 0 0 7.2a3.6 3.6 0 1 0 0-7.2zM18.3 4.3a1.4 1.4 0 1 1 0 2.8a1.4 1.4 0 1 1 0-2.8z",
+    evenOdd: true,
+  },
   x: {
     label: "X (Twitter)",
     path: "M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.6l5.24 6.93 6.06-6.93zm-1.29 19.5h2.04L6.48 3.24H4.3l13.31 17.41z",
@@ -47,7 +53,7 @@ export function Footer() {
                     className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-white/15 text-white transition-colors duration-200 hover:border-white hover:text-neutral-300"
                   >
                     <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current" aria-hidden="true">
-                      <path d={socialIcons[k].path} />
+                      <path d={socialIcons[k].path} fillRule={"evenOdd" in socialIcons[k] ? "evenodd" : undefined} />
                     </svg>
                   </a>
                 </li>
